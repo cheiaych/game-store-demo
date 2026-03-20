@@ -1,6 +1,6 @@
 import React, { FC, useState, useEffect, FormEvent } from 'react';
 import { postItem, getItems } from '../../DB'
-import { Container, Row, Col, Form, Button, InputGroup } from 'react-bootstrap';
+import { Container, Row, Col, Form, Button, ButtonGroup, InputGroup } from 'react-bootstrap';
 
 import ProductForm from "../../components/Admin/ProductForm";
 import BrandForm from '../../components/Admin/BrandForm';
@@ -10,6 +10,7 @@ function Admin () {
 
     const [authorized, setAuthorized] = useState(false);
     const [showLogin, setShowLogin] = useState(true);
+    const [adminPanel, setAdminPanel] = useState(0);
 
     const [error, setError] = useState('');
 
@@ -75,7 +76,16 @@ function Admin () {
             )}
             {authorized && (
                 <div className="Admin">
-                    <ProductForm></ProductForm>
+                    <ButtonGroup style={{ display: 'flex', justifyContent: 'center', gap: '3px', width: '30vw', margin: 'auto'}}>
+                        <Button onClick={() => setAdminPanel(0)}>Edit Brands</Button>
+                        <Button onClick={() => setAdminPanel(1)}>Edit Consoles</Button>
+                        <Button onClick={() => setAdminPanel(2)}>Edit Products</Button>
+                    </ButtonGroup>
+                    <div style={{ marginTop: '20px'}}>
+                        {adminPanel === 0 && <BrandForm />}
+                        {adminPanel === 1 && <ConsoleForm />}
+                        {adminPanel === 2 && <ProductForm />}
+                    </div>
                 </div>
             )}
         </>
