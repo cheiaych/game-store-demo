@@ -171,7 +171,7 @@ async function searchProducts(req, res) {
     
     let db = await getDBConnection();
 
-    let query = 'SELECT p.id, p.name, p.price, b.name AS brand, b.id AS brandID, c.name AS console, c.id AS consoleId, p.productType, p.description, p.condition, p.inStock, p.img ';
+    let query = 'SELECT p.id, p.name, p.price, b.name AS brand, b.id AS brandId, c.name AS console, c.id AS consoleId, p.productType, p.description, p.condition, p.inStock, p.img ';
     query += 'FROM Products AS p JOIN Brands AS b on p.brand = b.id JOIN Consoles AS c ON p.console = c.id'
     let conditions = [];
     let params = [];

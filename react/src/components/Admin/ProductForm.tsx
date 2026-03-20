@@ -174,7 +174,7 @@ const ProductForm: FC<ProductFormProps> = () => {
 
     useEffect(() => {
         console.log(query)
-        if (query.length > 3) {
+        if (query.length > 3 || query.length === 0) {
             fetchProducts();
         }
     }, [query])
